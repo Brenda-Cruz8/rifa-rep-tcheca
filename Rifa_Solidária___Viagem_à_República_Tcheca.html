@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa Solidária – Viagem à República Tcheca 🇨🇿</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Biblioteca QRCodeJS para QR Code Pix Dinâmico -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FAF6EE',
+              100: '#F7EFE2',
+              200: '#EFE3CE',
+              300: '#E5D3B3',
+            },
+            forest: {
+              700: '#274430',
+              800: '#1C3325',
+              900: '#132218',
+            },
+            gold: {
+              400: '#D9B775',
+              500: '#C5A059',
+              600: '#AE8949',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7EFE2;
+      color: #1C3325;
+      background-image: radial-gradient(#C5A059 0.65px, transparent 0.65px);
+      background-size: 24px 24px;
+    }
+    .paper-overlay {
+      background: linear-gradient(180deg, rgba(247, 239, 226, 0.93) 0%, rgba(250, 246, 238, 0.98) 100%);
+    }
+    .poster-frame {
+      border: 1.5px solid #C5A059;
+      box-shadow: 0 14px 40px -12px rgba(28, 51, 37, 0.16);
+    }
+    .number-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .number-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7EFE2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen paper-overlay">
+
+  <!-- Toast Flutuante -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+    <div class="bg-forest-800 text-cream-50 border border-gold-500 px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">Ação realizada com sucesso!</span>
+    </div>
+  </div>
+
+  <!-- Container Principal -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <div class="poster-frame bg-cream-100/95 rounded-3xl p-4 sm:p-8 relative overflow-hidden">
+
+      <!-- Borda Dupla Ornamentada Estilo Cartaz -->
+      <div class="hidden sm:block absolute inset-2.5 border border-gold-500/45 rounded-[20px] pointer-events-none"></div>
+      <div class="hidden sm:block absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-gold-500 rounded-tl-lg pointer-events-none"></div>
+      <div class="hidden sm:block absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-gold-500 rounded-tr-lg pointer-events-none"></div>
+      <div class="hidden sm:block absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-gold-500 rounded-bl-lg pointer-events-none"></div>
+      <div class="hidden sm:block absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-gold-500 rounded-br-lg pointer-events-none"></div>
+
+      <!-- 1. CABEÇALHO FIEL AO CARTAZ -->
+      <header class="text-center pt-1 pb-6 relative z-10">
+        <!-- Ilustração Minimalista SVG: Aviãozinho Verde Floresta + Linha Pontilhada formando Coração -->
+        <div class="flex justify-center mb-1.5">
+          <svg class="w-64 sm:w-72 h-16 text-forest-800" viewBox="0 0 320 75" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 64 C 48 45, 78 36, 108 38" stroke="#1C3325" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+            <path d="M138 38 C 165 40, 195 36, 210 22 C 218 14, 210 5, 200 10 C 193 14, 192 22, 196 29 C 202 38, 224 44, 255 43 C 275 42, 290 46, 302 52" stroke="#1C3325" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+            <g transform="translate(105, 16) rotate(-14)">
+              <path d="M28 14L18 14L10 2L6 2L11 14L4 14L1 10L-2 10L0 16L-2 22L1 22L4 18L11 18L6 30L10 30L18 18L28 18C30.2 18 32 16.9 32 16C32 15.1 30.2 14 28 14Z" fill="#1C3325"/>
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-forest-800 leading-tight">
+          RIFA SOLIDÁRIA
+        </h1>
+
+        <!-- Linha Divisória Dourada com Coração ao Centro -->
+        <div class="flex items-center justify-center gap-3 my-3.5 max-w-xs mx-auto">
+          <span class="h-[1.5px] flex-1 bg-gold-500"></span>
+          <svg class="w-5 h-5 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="h-[1.5px] flex-1 bg-gold-500"></span>
+        </div>
+
+        <p class="font-serif italic text-xl sm:text-2xl text-forest-800 max-w-lg mx-auto leading-snug px-2">
+          Ajude a Brenda a realizar sua viagem à República Tcheca! <span class="not-italic">🇨🇿</span>
+        </p>
+
+        <p class="text-xs sm:text-sm text-forest-700 max-w-md mx-auto mt-2">
+          Obrigada por fazer parte dessa caminhada! Escolha seus números abaixo e registre sua participação.
+        </p>
+
+        <!-- 2. SEÇÃO DE PRÊMIOS (APENAS 2 PRÊMIOS COM ÍCONES VETORIAIS MINIMALISTAS) -->
+        <div class="mt-6">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-10 h-[1px] bg-forest-800/40"></span>
+            <span class="bg-forest-800 text-cream-50 text-xs font-bold tracking-[0.22em] uppercase px-5 py-1.5 rounded-full border border-gold-500/40">
+              Prêmios
+            </span>
+            <span class="w-10 h-[1px] bg-forest-800/40"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+            <!-- 1º Prêmio: Echo Dot com Alexa -->
+            <div class="bg-cream-50 border border-gold-500 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 text-left">
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-forest-800 text-gold-400 border border-gold-500/60 flex items-center justify-center shrink-0 shadow-inner">
+                <!-- Ícone Minimalista Smart Speaker -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M5.5 16.5a8.5 8.5 0 0 0 13 0"></path>
+                  <circle cx="12" cy="8.5" r="1" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-gold-600">
+                  1º Prêmio
+                </span>
+                <p class="font-serif font-bold text-forest-800 text-base sm:text-lg leading-snug">
+                  Echo Dot com Alexa
+                </p>
+              </div>
+            </div>
+
+            <!-- 2º Prêmio: Kit Churrasco 8 Peças -->
+            <div class="bg-cream-50 border border-gold-500 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 text-left">
+              <div class="w-12 h-12 rounded-2xl bg-forest-800 text-gold-400 border border-gold-500/60 flex items-center justify-center shrink-0 shadow-inner">
+                <!-- Ícone Minimalista Kit Churrasco / Talheres -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                  <path d="M7 2v20"></path>
+                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-gold-600">
+                  2º Prêmio
+                </span>
+                <p class="font-serif font-bold text-forest-800 text-base sm:text-lg leading-snug">
+                  Kit Churrasco 8 Peças
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destaque de Valor em Verde Floresta Escuro -->
+        <div class="mt-5 inline-block bg-forest-800 text-cream-50 rounded-2xl px-9 py-3 shadow-md border border-gold-500/60">
+          <div class="font-serif text-2xl sm:text-3xl font-extrabold tracking-wide">
+            R$ 20,00
+          </div>
+          <div class="flex items-center justify-center gap-2 mt-0.5">
+            <span class="w-4 h-[1px] bg-gold-500"></span>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-cream-200 font-semibold">Valor por número</span>
+            <span class="w-4 h-[1px] bg-gold-500"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barra Admin (visível somente quando autenticada) -->
+      <div id="admin-banner" class="hidden mb-6 bg-forest-900 text-cream-50 rounded-2xl p-4 border-2 border-gold-500 shadow-lg relative z-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm text-gold-400 flex items-center gap-2">
+              <span>🔐 Painel da Brenda (Admin Ativo)</span>
+            </p>
+            <p class="text-xs text-cream-200 mt-0.5">
+              Clique em qualquer número na grade para alternar manualmente entre <strong>Livre</strong> e <strong>Reservado</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openParticipantsModal()" class="bg-gold-500 hover:bg-gold-400 text-forest-900 font-bold text-xs px-3.5 py-2 rounded-xl transition">
+              📋 Resumo & Lista (<span id="admin-count">0</span>)
+            </button>
+            <button type="button" onclick="toggleAdminMode(false)" class="bg-forest-700 hover:bg-forest-800 text-cream-100 text-xs font-semibold px-3.5 py-2 rounded-xl border border-cream-200/20 transition">
+              Sair
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. GRADE INTERATIVA DE 100 NÚMEROS (001 A 100) -->
+      <section aria-labelledby="titulo-grade" class="bg-cream-50/95 border border-gold-500/70 rounded-2xl p-4 sm:p-6 shadow-sm relative z-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 id="titulo-grade" class="font-serif text-xl sm:text-2xl font-bold text-forest-800">
+              1. Escolha seus números (001 a 100)
+            </h2>
+            <p class="text-xs sm:text-sm text-forest-700">
+              Clique nos números desejados para selecionar um ou vários bilhetes.
+            </p>
+          </div>
+
+          <!-- Busca Rápida de Número -->
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              id="quick-search-input"
+              maxlength="3"
+              inputmode="numeric"
+              placeholder="Buscar nº (ex: 025)"
+              class="w-36 px-3 py-2 rounded-xl bg-white border border-gold-500 text-xs font-semibold text-forest-900 placeholder-forest-700/50 focus:outline-none focus:ring-2 focus:ring-forest-800"
+            />
+            <button
+              type="button"
+              onclick="quickSelectNumber()"
+              class="bg-forest-800 hover:bg-forest-700 text-cream-50 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0"
+            >
+              Marcar
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros Rápidos + Legenda -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-4 border-b border-cream-200">
+          <div class="inline-flex bg-cream-200 p-1 rounded-xl self-start" role="group" aria-label="Filtrar números">
+            <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-forest-800 text-cream-50 transition">
+              Todos (100)
+            </button>
+            <button type="button" data-filter="available" onclick="setFilter('available')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-forest-800 hover:bg-cream-300/60 transition">
+              Livres (<span id="count-available">100</span>)
+            </button>
+            <button type="button" data-filter="reserved" onclick="setFilter('reserved')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-forest-800 hover:bg-cream-300/60 transition">
+              Reservados (<span id="count-reserved">0</span>)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs text-forest-700">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-gold-500 inline-block"></span> Livre</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-forest-800 inline-block"></span> Escolhido</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-cream-200 border border-cream-300 opacity-60 inline-block"></span> Reservado</span>
+          </div>
+        </div>
+
+        <!-- Grade 001 a 100 (5 colunas mobile / 10 colunas desktop) -->
+        <div id="numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Barra de Resumo em Tempo Real -->
+        <div class="mt-5 bg-cream-200/80 border border-gold-500 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-bold text-forest-700">
+              Números selecionados (<span id="count-selected">0</span>):
+            </p>
+            <div id="selected-badges" class="flex flex-wrap gap-1.5 mt-1.5 min-h-[28px] items-center">
+              <span class="text-sm text-forest-700/70 italic">Nenhum número selecionado ainda</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-gold-400/50">
+            <div class="text-left sm:text-right">
+              <p class="text-xs text-forest-700 font-medium">Total (R$ 20,00 × bilhete)</p>
+              <p id="total-amount-display" class="font-serif text-2xl font-extrabold text-forest-800">R$ 0,00</p>
+            </div>
+            <button type="button" id="clear-selection-btn" onclick="clearSelection()" class="hidden text-xs font-bold text-forest-700 hover:text-red-700 underline px-2 py-1">
+              Limpar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FORMULÁRIO DE PARTICIPAÇÃO + 5. PAGAMENTO PIX -->
+      <form id="raffle-form" novalidate class="mt-6 space-y-6 relative z-10">
+
+        <!-- Seção Dados do Participante -->
+        <section aria-labelledby="titulo-dados" class="bg-cream-50/95 border border-gold-500/70 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <h2 id="titulo-dados" class="font-serif text-xl sm:text-2xl font-bold text-forest-800 mb-1">
+            2. Seus dados para o sorteio
+          </h2>
+          <p class="text-xs sm:text-sm text-forest-700 mb-5">
+            Preencha para registrar seus números e facilitar o contato caso seja sorteado(a).
+          </p>
+
+          <div class="space-y-4">
+            <!-- Nome Completo -->
+            <div>
+              <label for="participant-name" class="block text-sm font-bold text-forest-800 mb-1.5">
+                Nome completo <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="participant-name"
+                required
+                placeholder="Ex: Ana Paula Oliveira"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-gold-500/80 text-forest-900 placeholder-forest-700/40 focus:outline-none focus:ring-2 focus:ring-forest-800 transition text-base"
+              />
+            </div>
+
+            <!-- Telefone / WhatsApp -->
+            <div>
+              <label for="participant-phone" class="block text-sm font-bold text-forest-800 mb-1.5">
+                Telefone / WhatsApp <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="tel"
+                id="participant-phone"
+                required
+                maxlength="15"
+                placeholder="(41) 99999-9999"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-gold-500/80 text-forest-900 placeholder-forest-700/40 focus:outline-none focus:ring-2 focus:ring-forest-800 transition text-base"
+              />
+            </div>
+
+            <!-- Campo Opcional de Anexo / Observação -->
+            <div>
+              <label for="receipt-note" class="block text-sm font-bold text-forest-800 mb-1.5">
+                Observação ou comprovante <span class="font-normal text-forest-700">(opcional)</span>
+              </label>
+              <input
+                type="text"
+                id="receipt-note"
+                placeholder="Ex: Pagamento realizado via Nubank (você também pode anexar o print no WhatsApp)"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-gold-500/80 text-forest-900 placeholder-forest-700/40 focus:outline-none focus:ring-2 focus:ring-forest-800 transition text-sm sm:text-base"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção Pagamento via Pix -->
+        <section aria-labelledby="titulo-pix" class="bg-forest-800 text-cream-50 border-2 border-gold-500 rounded-2xl p-4 sm:p-6 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-widest text-gold-400 font-bold">Pagamento Instantâneo</span>
+              <h2 id="titulo-pix" class="font-serif text-xl sm:text-2xl font-bold text-cream-50">
+                3. Pagamento via Pix
+              </h2>
+            </div>
+            <div class="bg-forest-900 border border-gold-500/60 px-3.5 py-1.5 rounded-xl text-right">
+              <span class="block text-[10px] text-cream-200 uppercase">Valor Pix</span>
+              <span id="pix-value-badge" class="font-serif font-bold text-lg text-gold-400">R$ 20,00</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-4">
+            <!-- Coluna Chave Pix e Copia e Cola -->
+            <div class="md:col-span-7 space-y-3">
+              <div class="bg-forest-900/90 border border-gold-500/40 rounded-xl p-3.5">
+                <p class="text-xs text-cream-200">Beneficiária:</p>
+                <p class="font-bold text-base text-cream-50">Brenda Cruz</p>
+
+                <div class="mt-2.5 pt-2.5 border-t border-cream-100/10 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] text-gold-400 uppercase font-semibold">Chave Pix (Celular):</p>
+                    <p class="font-mono text-base sm:text-lg font-bold tracking-wide text-white">41987444652</p>
+                  </div>
+                  <button
+                    type="button"
+                    id="copy-key-btn"
+                    onclick="copyPixKey()"
+                    class="bg-gold-500 hover:bg-gold-400 active:scale-95 text-forest-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition shrink-0 flex items-center gap-1.5"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copy-key-label">Copiar Chave Pix</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pix Copia e Cola EMV Dinâmico -->
+              <div class="bg-forest-900/90 border border-gold-500/40 rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-semibold text-gold-400">
+                    Pix Copia e Cola (<span id="pix-copy-label">1 número - R$ 20,00</span>)
+                  </span>
+                </div>
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    id="pix-payload-input"
+                    readonly
+                    class="w-full bg-forest-800 border border-cream-100/20 rounded-lg px-3 py-2 text-xs font-mono text-cream-200 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    id="copy-payload-btn"
+                    onclick="copyPixPayload()"
+                    class="bg-cream-50 hover:bg-white active:scale-95 text-forest-900 font-bold text-xs px-3.5 py-2 rounded-lg transition shrink-0"
+                  >
+                    <span id="copy-payload-label">Copiar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna QR Code Dinâmico -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center bg-cream-50 text-forest-900 rounded-2xl p-4 border-2 border-gold-500">
+              <div id="qrcode-container" class="p-2 bg-white rounded-xl shadow-inner flex items-center justify-center"></div>
+              <p class="text-[11px] font-bold text-forest-800 mt-2 text-center">
+                Escaneie no app do seu banco
+              </p>
+              <p id="qr-subtitle" class="text-[10px] text-forest-700 text-center">
+                Valor configurado: R$ 20,00
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Alerta de Erro de Validação -->
+        <div id="form-error-box" class="hidden bg-red-50 border border-red-300 text-red-800 px-4 py-3 rounded-xl text-sm font-medium"></div>
+
+        <!-- Botão Principal -->
+        <div>
+          <button
+            type="submit"
+            class="w-full bg-forest-800 hover:bg-forest-700 active:scale-[0.99] text-cream-50 font-bold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg border-2 border-gold-500 transition flex items-center justify-center gap-3"
+          >
+            <span>Confirmar Participação e Enviar no WhatsApp</span>
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <p class="text-center text-xs text-forest-700 mt-2.5">
+            Seus números ficam reservados na grade e o WhatsApp da Brenda abrirá com a mensagem pronta para você enviar o comprovante.
+          </p>
+        </div>
+      </form>
+
+      <!-- Rodapé + Área da Brenda -->
+      <footer class="mt-8 pt-4 border-t border-gold-400/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-forest-700/80 relative z-10">
+        <p>Rifa Solidária • Brenda Cruz • República Tcheca 🇨🇿</p>
+        <button
+          type="button"
+          onclick="promptAdminAccess()"
+          class="inline-flex items-center gap-1 text-forest-700/75 hover:text-forest-900 font-semibold underline transition py-1"
+        >
+          <span>🔒 Área da Brenda</span>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- MODAL DE CONFIRMAÇÃO / WHATSAPP -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden bg-forest-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-100 border-2 border-gold-500 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="w-14 h-14 rounded-full bg-forest-800 text-gold-400 flex items-center justify-center mx-auto mb-3 border border-gold-500">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-center text-forest-800">Participação Registrada!</h3>
+      <p class="text-xs sm:text-sm text-center text-forest-700 mt-1">
+        Seus números foram reservados na grade. Clique abaixo para enviar o resumo e o comprovante no WhatsApp da Brenda:
+      </p>
+
+      <div id="modal-summary" class="mt-4 bg-cream-50 border border-gold-400 rounded-2xl p-4 space-y-2 text-sm text-forest-900"></div>
+
+      <div class="mt-5 space-y-2.5">
+        <a
+          id="whatsapp-send-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full bg-[#1E8E3E] hover:bg-[#187733] text-white font-bold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-md flex items-center justify-center gap-2.5 transition"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+          </svg>
+          <span>Abrir WhatsApp da Brenda</span>
+        </a>
+        <button type="button" onclick="closeConfirmationModal()" class="w-full bg-cream-200 hover:bg-cream-300 text-forest-800 font-semibold text-xs py-2.5 rounded-xl transition">
+          Voltar à página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-forest-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-100 border-2 border-gold-500 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="font-serif text-xl font-bold text-forest-800">Área da Brenda</h3>
+      <p class="text-xs text-forest-700 mt-1">Digite a senha administrativa para gerenciar números e ver a arrecadação.</p>
+      <input
+        type="password"
+        id="admin-password-input"
+        placeholder="Senha (brenda2026)"
+        class="w-full mt-4 px-3.5 py-2.5 rounded-xl bg-white border border-gold-500 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800"
+      />
+      <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold mt-1.5">Senha incorreta.</p>
+      <div class="mt-4 flex gap-2">
+        <button type="button" onclick="submitAdminLogin()" class="flex-1 bg-forest-800 text-cream-50 font-bold text-xs py-2.5 rounded-xl">Entrar</button>
+        <button type="button" onclick="closeAdminLoginModal()" class="px-4 bg-cream-200 text-forest-800 font-semibold text-xs py-2.5 rounded-xl">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LISTA DE PARTICIPANTES E ARRECADAÇÃO (ADMIN) -->
+  <div id="participants-modal" class="fixed inset-0 z-50 hidden bg-forest-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-100 border-2 border-gold-500 rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-gold-400">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-forest-800">Controle da Rifa (Brenda)</h3>
+          <p id="admin-revenue-summary" class="text-xs font-bold text-forest-700 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeParticipantsModal()" class="text-forest-800 hover:bg-cream-200 p-2 rounded-xl font-bold text-sm">✕</button>
+      </div>
+
+      <div id="participants-list-container" class="my-4 overflow-y-auto flex-1 space-y-2.5 pr-1"></div>
+
+      <div class="pt-3 border-t border-gold-400 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="exportParticipantsCSV()" class="bg-forest-800 hover:bg-forest-700 text-cream-50 text-xs font-bold px-4 py-2.5 rounded-xl">
+          📥 Exportar Lista CSV
+        </button>
+        <button type="button" onclick="closeParticipantsModal()" class="bg-cream-200 text-forest-800 text-xs font-semibold px-4 py-2.5 rounded-xl">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURAÇÕES E ESTADO DA RIFA (100 NÚMEROS)
+    // ==========================================
+    const TOTAL_NUMBERS = 100;
+    const TICKET_PRICE = 20.00;
+    const PIX_KEY = '41987444652';
+    const PIX_MERCHANT_NAME = 'BRENDA CRUZ';
+    const PIX_MERCHANT_CITY = 'CURITIBA';
+    const WHATSAPP_NUMBER = '5541987444652';
+    const ADMIN_PASSWORD = 'brenda2026';
+
+    const STORAGE_KEY_RESERVED = 'rifa_brenda_100_reserved_v1';
+    const STORAGE_KEY_PARTICIPANTS = 'rifa_brenda_100_participants_v1';
+
+    let selectedNumbers = new Set();
+    let reservedNumbers = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_RESERVED) || '[]'));
+    let participants = JSON.parse(localStorage.getItem(STORAGE_KEY_PARTICIPANTS) || '[]');
+    let currentFilter = 'all';
+    let isAdminMode = false;
+
+    // ==========================================
+    // PIX EMV COPIA E COLA COM CRC16 REAL
+    // ==========================================
+    function formatEMVField(id, value) {
+      const len = value.length.toString().padStart(2, '0');
+      return `${id}${len}${value}`;
+    }
+
+    function computeCRC16(payload) {
+      let crc = 0xFFFF;
+      const polynomial = 0x1021;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= (payload.charCodeAt(i) << 8);
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ polynomial) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function generatePixPayload(amount) {
+      const formattedPhoneKey = PIX_KEY.startsWith('+55') ? PIX_KEY : `+55${PIX_KEY}`;
+      const gui = formatEMVField('00', 'br.gov.bcb.pix');
+      const key = formatEMVField('01', formattedPhoneKey);
+      const merchantAccountInfo = formatEMVField('26', gui + key);
+
+      const payloadFormat = formatEMVField('00', '01');
+      const merchantCategory = formatEMVField('52', '0000');
+      const currency = formatEMVField('53', '986');
+      const transactionAmount = amount > 0 ? formatEMVField('54', amount.toFixed(2)) : '';
+      const countryCode = formatEMVField('58', 'BR');
+      const merchantName = formatEMVField('59', PIX_MERCHANT_NAME.substring(0, 25));
+      const merchantCity = formatEMVField('60', PIX_MERCHANT_CITY.substring(0, 15));
+      const txid = formatEMVField('05', 'RIFATCHECA');
+      const additionalData = formatEMVField('62', txid);
+
+      const unsignedPayload =
+        payloadFormat +
+        merchantAccountInfo +
+        merchantCategory +
+        currency +
+        transactionAmount +
+        countryCode +
+        merchantName +
+        merchantCity +
+        additionalData +
+        '6304';
+
+      const crc = computeCRC16(unsignedPayload);
+      return unsignedPayload + crc;
+    }
+
+    // ==========================================
+    // UTILITÁRIOS E INTERFACE DA GRADE
+    // ==========================================
+    function formatNum(n) {
+      return n.toString().padStart(3, '0');
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('numbers-grid');
+      grid.innerHTML = '';
+
+      let availableCount = 0;
+      let reservedCount = 0;
+
+      for (let i = 1; i <= TOTAL_NUMBERS; i++) {
+        const numStr = formatNum(i);
+        const isReserved = reservedNumbers.has(numStr);
+        const isSelected = selectedNumbers.has(numStr);
+
+        if (isReserved) reservedCount++;
+        else availableCount++;
+
+        if (currentFilter === 'available' && isReserved) continue;
+        if (currentFilter === 'reserved' && !isReserved) continue;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = numStr;
+        btn.setAttribute('aria-label', `Número ${numStr}`);
+
+        let baseClasses = 'number-btn py-2.5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm border text-center ';
+
+        if (isReserved) {
+          if (isAdminMode) {
+            baseClasses += 'bg-amber-100 border-amber-500 text-amber-900 line-through cursor-pointer hover:bg-amber-200';
+          } else {
+            baseClasses += 'bg-cream-200/80 border-cream-300 text-forest-700/40 line-through cursor-not-allowed';
+            btn.disabled = true;
+          }
+        } else if (isSelected) {
+          baseClasses += 'bg-forest-800 border-forest-900 text-cream-50 shadow-md ring-2 ring-gold-500';
+        } else {
+          baseClasses += 'bg-white border-gold-500/80 text-forest-800 hover:bg-cream-200/70 hover:border-forest-800';
+        }
+
+        btn.className = baseClasses;
+        btn.onclick = () => handleNumberClick(numStr);
+        grid.appendChild(btn);
+      }
+
+      if (grid.children.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-forest-700/70 italic">Nenhum número encontrado neste filtro.</div>`;
+      }
+
+      document.getElementById('count-available').textContent = availableCount;
+      document.getElementById('count-reserved').textContent = reservedCount;
+      document.getElementById('count-selected').textContent = selectedNumbers.size;
+      document.getElementById('admin-count').textContent = participants.length;
+    }
+
+    function handleNumberClick(numStr) {
+      if (isAdminMode) {
+        if (reservedNumbers.has(numStr)) {
+          reservedNumbers.delete(numStr);
+          showToast(`Número ${numStr} liberado!`, '🔓');
+        } else {
+          reservedNumbers.add(numStr);
+          selectedNumbers.delete(numStr);
+          showToast(`Número ${numStr} marcado como reservado!`, '🔒');
+        }
+        localStorage.setItem(STORAGE_KEY_RESERVED, JSON.stringify([...reservedNumbers]));
+        renderGrid();
+        updateSelectionSummary();
+        return;
+      }
+
+      if (reservedNumbers.has(numStr)) return;
+
+      if (selectedNumbers.has(numStr)) {
+        selectedNumbers.delete(numStr);
+      } else {
+        selectedNumbers.add(numStr);
+      }
+
+      renderGrid();
+      updateSelectionSummary();
+    }
+
+    function quickSelectNumber() {
+      const input = document.getElementById('quick-search-input');
+      const num = parseInt(input.value.replace(/\D/g, ''), 10);
+      if (isNaN(num) || num < 1 || num > TOTAL_NUMBERS) {
+        showToast('Digite um número válido entre 001 e 100.', '⚠️');
+        return;
+      }
+      const formatted = formatNum(num);
+      if (reservedNumbers.has(formatted) && !isAdminMode) {
+        showToast(`O número ${formatted} já está reservado!`, '🔒');
+        return;
+      }
+      if (!selectedNumbers.has(formatted)) {
+        handleNumberClick(formatted);
+        showToast(`Número ${formatted} selecionado!`, '🎟️');
+      } else {
+        showToast(`O número ${formatted} já está marcado.`, '✨');
+      }
+      input.value = '';
+    }
+
+    document.getElementById('quick-search-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        quickSelectNumber();
+      }
+    });
+
+    function updateSelectionSummary() {
+      const sorted = [...selectedNumbers].sort();
+      const count = sorted.length;
+      const total = count * TICKET_PRICE;
+
+      const badgesContainer = document.getElementById('selected-badges');
+      const clearBtn = document.getElementById('clear-selection-btn');
+
+      if (count === 0) {
+        badgesContainer.innerHTML = `<span class="text-sm text-forest-700/70 italic">Nenhum número selecionado ainda</span>`;
+        clearBtn.classList.add('hidden');
+      } else {
+        badgesContainer.innerHTML = sorted
+          .map(n => `<span class="inline-flex items-center gap-1 bg-forest-800 text-cream-50 text-xs font-bold px-2.5 py-1 rounded-lg border border-gold-500">${n} <button type="button" onclick="handleNumberClick('${n}')" class="text-gold-400 hover:text-white ml-0.5" aria-label="Remover ${n}">×</button></span>`)
+          .join('');
+        clearBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('total-amount-display').textContent = formatBRL(total);
+
+      const effectiveCount = count > 0 ? count : 1;
+      const effectivePixAmount = effectiveCount * TICKET_PRICE;
+
+      document.getElementById('pix-value-badge').textContent = formatBRL(effectivePixAmount);
+      document.getElementById('pix-copy-label').textContent = `${effectiveCount} ${effectiveCount === 1 ? 'número' : 'números'} - ${formatBRL(effectivePixAmount)}`;
+      document.getElementById('qr-subtitle').textContent = `Valor configurado: ${formatBRL(effectivePixAmount)}`;
+
+      const pixPayload = generatePixPayload(effectivePixAmount);
+      document.getElementById('pix-payload-input').value = pixPayload;
+      renderQRCode(pixPayload);
+    }
+
+    function renderQRCode(text) {
+      const container = document.getElementById('qrcode-container');
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: text,
+        width: 146,
+        height: 146,
+        colorDark: '#1C3325',
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-forest-800', 'text-cream-50');
+          btn.classList.remove('text-forest-800', 'hover:bg-cream-300/60');
+        } else {
+          btn.classList.remove('bg-forest-800', 'text-cream-50');
+          btn.classList.add('text-forest-800', 'hover:bg-cream-300/60');
+        }
+      });
+      renderGrid();
+    }
+
+    function clearSelection() {
+      selectedNumbers.clear();
+      renderGrid();
+      updateSelectionSummary();
+    }
+
+    // Máscara Telefone / WhatsApp
+    document.getElementById('participant-phone').addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 6) {
+        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      } else if (digits.length > 2) {
+        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length > 0) {
+        e.target.value = `(${digits}`;
+      } else {
+        e.target.value = '';
+      }
+    });
+
+    // ==========================================
+    // CÓPIA SEGURA PARA CLIPBOARD
+    // ==========================================
+    function copyTextFallback(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function copyPixKey() {
+      copyTextFallback(PIX_KEY);
+      const label = document.getElementById('copy-key-label');
+      label.textContent = 'Copiado! ✓';
+      showToast('Chave Pix (41987444652) copiada!', '📋');
+      setTimeout(() => { label.textContent = 'Copiar Chave Pix'; }, 2200);
+    }
+
+    function copyPixPayload() {
+      const payload = document.getElementById('pix-payload-input').value;
+      copyTextFallback(payload);
+      const label = document.getElementById('copy-payload-label');
+      label.textContent = 'Copiado! ✓';
+      showToast('Pix Copia e Cola copiado!', '📲');
+      setTimeout(() => { label.textContent = 'Copiar'; }, 2200);
+    }
+
+    // ==========================================
+    // CONFIRMAÇÃO E ENVIO NO WHATSAPP
+    // ==========================================
+    document.getElementById('raffle-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('form-error-box');
+      errorBox.classList.add('hidden');
+
+      const name = document.getElementById('participant-name').value.trim();
+      const phone = document.getElementById('participant-phone').value.trim();
+      const note = document.getElementById('receipt-note').value.trim();
+      const chosen = [...selectedNumbers].sort();
+
+      if (chosen.length === 0) {
+        errorBox.textContent = 'Por favor, selecione pelo menos 1 número na grade (001 a 100).';
+        errorBox.classList.remove('hidden');
+        document.getElementById('titulo-grade').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      if (!name) {
+        errorBox.textContent = 'Por favor, informe seu nome completo.';
+        errorBox.classList.remove('hidden');
+        document.getElementById('participant-name').focus();
+        return;
+      }
+
+      if (phone.replace(/\D/g, '').length < 10) {
+        errorBox.textContent = 'Por favor, informe um número de Telefone / WhatsApp válido com DDD.';
+        errorBox.classList.remove('hidden');
+        document.getElementById('participant-phone').focus();
+        return;
+      }
+
+      const totalValue = chosen.length * TICKET_PRICE;
+      const totalFormatted = formatBRL(totalValue);
+      const numbersFormatted = chosen.join(', ');
+
+      // Salvar reserva no localStorage
+      chosen.forEach(num => reservedNumbers.add(num));
+      localStorage.setItem(STORAGE_KEY_RESERVED, JSON.stringify([...reservedNumbers]));
+
+      const entry = {
+        id: Date.now(),
+        date: new Date().toLocaleString('pt-BR'),
+        name,
+        phone,
+        numbers: chosen,
+        total: totalValue,
+        note
+      };
+      participants.unshift(entry);
+      localStorage.setItem(STORAGE_KEY_PARTICIPANTS, JSON.stringify(participants));
+
+      const noteLine = note ? `\n📝 *Obs.:* ${note}` : '';
+      const waMessage =
+        `Olá Brenda! Acabei de reservar meus números na *Rifa Solidária – Viagem à República Tcheca* 🇨🇿\n\n` +
+        `👤 *Nome:* ${name}\n` +
+        `📱 *WhatsApp:* ${phone}\n` +
+        `🎟️ *Número(s):* ${numbersFormatted}\n` +
+        `💰 *Valor Total:* ${totalFormatted}${noteLine}\n\n` +
+        `Segue o comprovante do Pix! 🧾`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+      document.getElementById('whatsapp-send-link').href = waUrl;
+
+      document.getElementById('modal-summary').innerHTML = `
+        <div class="flex justify-between gap-2"><span class="text-forest-700">Participante:</span> <strong class="text-right">${name}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-forest-700">WhatsApp:</span> <strong>${phone}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-forest-700">Números:</span> <strong class="text-forest-800">${numbersFormatted}</strong></div>
+        <div class="flex justify-between gap-2 pt-2 border-t border-cream-200"><span class="text-forest-700">Valor Total:</span> <strong class="text-base text-forest-800">${totalFormatted}</strong></div>
+      `;
+
+      selectedNumbers.clear();
+      renderGrid();
+      updateSelectionSummary();
+
+      document.getElementById('confirmation-modal').classList.remove('hidden');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    function closeConfirmationModal() {
+      document.getElementById('confirmation-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // PAINEL ADMINISTRATIVO (ÁREA DA BRENDA)
+    // ==========================================
+    function promptAdminAccess() {
+      if (isAdminMode) {
+        toggleAdminMode(false);
+        return;
+      }
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function submitAdminLogin() {
+      const pwd = document.getElementById('admin-password-input').value;
+      if (pwd === ADMIN_PASSWORD) {
+        closeAdminLoginModal();
+        toggleAdminMode(true);
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('admin-password-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitAdminLogin();
+      }
+    });
+
+    function toggleAdminMode(forceState) {
+      isAdminMode = typeof forceState === 'boolean' ? forceState : !isAdminMode;
+      const banner = document.getElementById('admin-banner');
+      if (isAdminMode) {
+        banner.classList.remove('hidden');
+        showToast('Área da Brenda ativada!', '🔐');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        banner.classList.add('hidden');
+        showToast('Área da Brenda encerrada.', '👋');
+      }
+      renderGrid();
+    }
+
+    function openParticipantsModal() {
+      const totalReserved = reservedNumbers.size;
+      const estimatedRevenue = totalReserved * TICKET_PRICE;
+      document.getElementById('admin-revenue-summary').textContent =
+        `Números reservados: ${totalReserved}/100 • Arrecadação estimada: ${formatBRL(estimatedRevenue)}`;
+
+      const container = document.getElementById('participants-list-container');
+      if (participants.length === 0) {
+        container.innerHTML = `<p class="text-sm text-forest-700/70 text-center py-8 italic">Nenhum participante registrado neste navegador ainda.</p>`;
+      } else {
+        container.innerHTML = participants.map(p => `
+          <div class="bg-cream-50 border border-gold-400 rounded-xl p-3 text-xs">
+            <p class="font-bold text-sm text-forest-800">${p.name} <span class="font-normal text-forest-700">(${p.phone})</span></p>
+            <p class="text-forest-700 mt-0.5">Números: <strong class="text-forest-900">${p.numbers.join(', ')}</strong> • Total: <strong>${formatBRL(p.total)}</strong></p>
+            <p class="text-[11px] text-forest-700/75 mt-0.5">Data: ${p.date}${p.note ? ' • Obs.: ' + p.note : ''}</p>
+          </div>
+        `).join('');
+      }
+      document.getElementById('participants-modal').classList.remove('hidden');
+    }
+
+    function closeParticipantsModal() {
+      document.getElementById('participants-modal').classList.add('hidden');
+    }
+
+    function exportParticipantsCSV() {
+      if (participants.length === 0) {
+        showToast('Não há registros para exportar ainda.', 'ℹ️');
+        return;
+      }
+      const headers = ['Data', 'Nome Completo', 'Telefone/WhatsApp', 'Numeros', 'Valor Total (R$)', 'Observacao'];
+      const rows = participants.map(p => [
+        `"${p.date}"`,
+        `"${p.name.replace(/"/g, '""')}"`,
+        `"${p.phone}"`,
+        `"${p.numbers.join(', ')}"`,
+        `"${p.total.toFixed(2).replace('.', ',')}"`,
+        `"${(p.note || '').replace(/"/g, '""')}"`
+      ]);
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rifa-republica-tcheca-brenda.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV baixada!', '📥');
+    }
+
+    // ==========================================
+    // INICIALIZAÇÃO
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      updateSelectionSummary();
+    });
+  </script>
+</body>
+</html>
